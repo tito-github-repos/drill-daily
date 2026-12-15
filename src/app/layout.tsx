@@ -8,14 +8,14 @@ import { SITE_URL } from "@/lib/seo";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Drill Daily - Trains. Tracks. Transforms.",
-    template: "%s | Drill Daily",
+    default: "Do Daily - Trains. Tracks. Transforms.",
+    template: "%s | Do Daily",
   },
   description:
     "We're here to help you succeed . One-to-one and group coaching for Class X and XI and competitive exams, with expert tutors and online or offline classes.",
   openGraph: {
     type: "website",
-    siteName: "Drill Daily",
+    siteName: "Do Daily",
     locale: "en_IN",
     images: ["/img/dd-logo.png"],
   },

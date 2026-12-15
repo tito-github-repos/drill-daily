@@ -497,7 +497,7 @@ export default function CoursesOffered() {
         order_id: order.orderId,
         amount: order.amount,
         currency: order.currency,
-        name: "Drill Daily",
+        name: "Do Daily",
         description: `${order.courseName} consultation`,
         prefill: {
           email: contactEmail.trim(),
@@ -1043,7 +1043,7 @@ export default function CoursesOffered() {
                       </a>
                       .
                     </Typography>
-                    
+
                     <Stack direction="row" spacing={0.75} sx={{ alignItems: "center", justifyContent: "center", mt: 1, opacity: 0.6 }}>
                       <LockOutlinedIcon sx={{ fontSize: 13 }} />
                       <Typography variant="caption">Secure payment via Razorpay</Typography>

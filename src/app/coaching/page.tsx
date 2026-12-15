@@ -9,7 +9,7 @@ export default function CoachingIndex(): React.JSX.Element {
   return (
     <Box component="section" sx={{ px: { xs: 2.5, md: 12 }, py: { xs: 8, md: 12 }, textAlign: "center" }}>
       <Typography sx={{ color: "#16a34a", fontWeight: 700, letterSpacing: "2px", fontSize: "0.9rem", mb: 1.5 }}>
-        DRILL DAILY COACHING · 2027
+        DO DAILY COACHING · 2027
       </Typography>
       <Typography component="h1" sx={{ fontWeight: 800, color: "#0f172a", fontSize: { xs: "2rem", md: "2.8rem" }, mb: 4 }}>
         Choose your class

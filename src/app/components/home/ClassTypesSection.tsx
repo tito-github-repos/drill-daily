@@ -135,7 +135,7 @@ export default function ClassTypesSection() {
           </Card>
         </Grid>
 
-        {/* Why Students Love Drill Daily */}
+        {/* Why Students Love Do Daily */}
         <Grid size={{ xs: 12, md: 4 }}>
           <Card
             elevation={0}
@@ -151,7 +151,7 @@ export default function ClassTypesSection() {
             }}
           >
             <Typography variant="h6" sx={{ fontWeight: 700, mb: 1.5 }}>
-              Why Students Love Drill Daily
+              Why Students Love Do Daily
             </Typography>
 
             {/* Horizontal line below the heading */}
