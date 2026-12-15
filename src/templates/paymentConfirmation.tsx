@@ -61,7 +61,7 @@ export default function PaymentConfirmation({
           </Button> */}
 
           <Section style={{ marginTop: "30px", borderTop: "1px solid #e5e7eb", paddingTop: "20px" }}>
-            <Text style={{ fontWeight: "bold", color: "#0f172a" }}>Drill Daily Team</Text>
+            <Text style={{ fontWeight: "bold", color: "#0f172a" }}>Do Daily Team</Text>
           </Section>
         </Container>
       </Body>

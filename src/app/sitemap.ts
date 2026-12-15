@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-const SITE_URL = "https://www.drilldaily.com";
+const SITE_URL = "https://www.dodaily.com";
 
 const ROUTES = [
   "",

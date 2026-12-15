@@ -487,7 +487,7 @@ export default function MyClassesPage(): React.JSX.Element {
             <Box className={styles.joinLeftCol}>
               <Box className={styles.joinColInner}>
                 <Typography className={styles.joinHeading}>
-                  Who Can Join Drill Daily?
+                  Who Can Join Do Daily?
                 </Typography>
                 <Box className={styles.joinUnderline} />
 

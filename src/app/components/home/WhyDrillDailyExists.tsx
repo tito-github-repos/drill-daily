@@ -36,11 +36,11 @@ const structure = [
   },
 ];
 
-export default function WhyDrillDailyExists() {
+export default function WhyDoDailyExists() {
   return (
     <Box sx={{ py: { xs: 3, md: 6 }, px: { xs: 2, md: 6 } }}>
       <Grid container spacing={4}>
-        {/* Left: Why Drill Daily Exists */}
+        {/* Left: Why Do Daily Exists */}
         <Grid size={{ xs: 12, md: 8 }}>
           <Card
             elevation={0}
@@ -62,7 +62,7 @@ export default function WhyDrillDailyExists() {
                 }}
               />
               <Typography variant="h5" sx={{ fontWeight: 700 }}>
-                Why Drill Daily Exists?
+                Why Do Daily Exists?
               </Typography>
             </Box>
 
@@ -78,7 +78,7 @@ export default function WhyDrillDailyExists() {
                   color="text.secondary"
                   sx={{ mb: 2, fontWeight: 700 }}
                 >
-                  Drill Daily solves this by offering:
+                  Do Daily solves this by offering:
                 </Typography>
                 <Stack spacing={2}>
                   {points.map((point) => (

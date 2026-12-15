@@ -138,7 +138,7 @@ export function CoachingTimetable({ data }: Props): React.JSX.Element {
           component="h2"
           sx={{ mt: 1.25, fontSize: { xs: "1.7rem", sm: "2.35rem" }, fontWeight: 800, color: "#0f172a" }}
         >
-          Drill Daily Coaching · {data.label}
+          Do Daily Coaching · {data.label}
         </Typography>
         <Box sx={{ width: 70, height: 4, mx: "auto", mt: 2.25, background: "#16a34a", borderRadius: "50px" }} />
       </Box>
@@ -408,7 +408,7 @@ export function AdmissionSection({ data }: Props): React.JSX.Element {
       <Box sx={outerCardSx}>
         <SectionHeader
           icon={GroupsOutlinedIcon}
-          title="Admission to Drill Daily Coaching Classes"
+          title="Admission to Do Daily Coaching Classes"
           subtitle={data.admissionSubtitle}
         />
 

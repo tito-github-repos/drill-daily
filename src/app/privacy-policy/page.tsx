@@ -8,20 +8,20 @@ import { CONTACT } from "@/lib/contact";
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
-    "How Drill Daily collects, uses, shares and protects personal information when you register, book a consultation, pay online or join our coaching classes.",
+    "How Do Daily collects, uses, shares and protects personal information when you register, book a consultation, pay online or join our coaching classes.",
   alternates: { canonical: "/privacy-policy" },
   openGraph: {
-    title: "Privacy Policy | Drill Daily",
+    title: "Privacy Policy | Do Daily",
     description:
-      "How Drill Daily collects, uses, shares and protects your personal information.",
+      "How Do Daily collects, uses, shares and protects your personal information.",
     url: "/privacy-policy",
     type: "website",
   },
 };
 
 const operator = CONTACT.legalEntity
-  ? `${CONTACT.legalEntity} (“Drill Daily”, “we”, “us” or “our”)`
-  : "Drill Daily (“we”, “us”, “our”)";
+  ? `${CONTACT.legalEntity} (“Do Daily”, “we”, “us” or “our”)`
+  : "Do Daily (“we”, “us”, “our”)";
 
 const sections: LegalSection[] = [
   {
@@ -32,7 +32,7 @@ const sections: LegalSection[] = [
         <p>
           This Privacy Policy explains how {operator}, based at{" "}
           {CONTACT.address}, Tamil Nadu, India, handles personal
-          information when you use the Drill Daily website (drilldaily.com),
+          information when you use the Do Daily website (dodaily.com),
           register for a course, book a consultation, pay online or join our
           classes (together, the “Services”). For the purposes of Indian data
           protection law, we are the data fiduciary for the information
@@ -48,7 +48,7 @@ const sections: LegalSection[] = [
       <>
         <p>
           We collect only what we need to run the Services. Depending on how you
-          use Drill Daily, this includes:
+          use Do Daily, this includes:
         </p>
         <ul>
           <li>
@@ -165,7 +165,7 @@ const sections: LegalSection[] = [
       <>
         <p>
           We share information only with people and service providers who help
-          us run Drill Daily, and only as needed for their service. They act on
+          us run Do Daily, and only as needed for their service. They act on
           our instructions and must protect the information:
         </p>
         <ul>
@@ -347,7 +347,7 @@ export default function PrivacyPolicyPage() {
     <LegalPage
       title="Privacy Policy"
       updated="11 December 2026"
-      intro="Your privacy, and especially the privacy of students, matters to us. This policy explains what information Drill Daily collects, why we collect it, who we share it with and what choices you have. If a student under 18 uses Drill Daily, we ask that a parent or guardian reads this policy too."
+      intro="Your privacy, and especially the privacy of students, matters to us. This policy explains what information Do Daily collects, why we collect it, who we share it with and what choices you have. If a student under 18 uses Do Daily, we ask that a parent or guardian reads this policy too."
       sections={sections}
     />
   );
