@@ -62,7 +62,7 @@ export default function Footer() {
     <footer style={styles.footer}>
       <div className="footer-container">
         <p className="footer-copyright">
-          © {year} Drill Daily. All rights reserved.
+          © {year} Do Daily. All rights reserved.
         </p>
 
         <div className="footer-social">

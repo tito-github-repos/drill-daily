@@ -417,7 +417,7 @@ export default function Header() {
           <Link href="/" style={styles.logo}>
             <Image
               src="/img/dd-logo.png"
-              alt="Drill Daily"
+              alt="Do Daily"
               width={isMobile ? 32 : 36}
               height={isMobile ? 32 : 36}
               style={styles.logoImg}
@@ -443,7 +443,7 @@ export default function Header() {
 
             {NAV_LINKS_AFTER.map((link) => NavLinkItem({ link }))}
             <div style={styles.ctaWrap}>
-              
+
               <Link
                 href="/#register-form"
                 style={styles.cta}
