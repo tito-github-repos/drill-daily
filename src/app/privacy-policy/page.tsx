@@ -32,7 +32,7 @@ const sections: LegalSection[] = [
         <p>
           This Privacy Policy explains how {operator}, based at{" "}
           {CONTACT.address}, Tamil Nadu, India, handles personal
-          information when you use the Do Daily website (dodaily.com),
+          information when you use the Do Daily website (dodaily.co.in),
           register for a course, book a consultation, pay online or join our
           classes (together, the “Services”). For the purposes of Indian data
           protection law, we are the data fiduciary for the information

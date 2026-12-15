@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-export const SITE_URL = "https://www.dodaily.com";
+export const SITE_URL = "https://www.dodaily.co.in";
 const OG_IMAGE = "/img/dd-logo.png";
 
 export function pageMetadata({
