@@ -1,0 +1,1 @@
+export const DD_TEST_URL = "https://www.2212.co.in";

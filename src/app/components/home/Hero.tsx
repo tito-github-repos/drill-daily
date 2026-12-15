@@ -65,6 +65,7 @@ export default function Hero() {
 
               <Typography
                 variant="h3"
+                component="h1"
                 sx={{
                   fontWeight: 800,
                   lineHeight: 1.2,
