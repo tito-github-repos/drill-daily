@@ -1,6 +1,7 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef, useState, type CSSProperties } from "react";
+import Link from "next/link";
 import * as yup from "yup";
 import {
   Box,
@@ -28,6 +29,12 @@ import {
   type FormState,
   type FormErrors,
 } from "@/lib/validations/registration";
+
+const legalLinkStyle: CSSProperties = {
+  color: "var(--primary)",
+  fontWeight: 600,
+  textDecoration: "underline",
+};
 
 export default function RegistrationForm() {
   const [form, setForm] = useState<FormState>(initialState);
@@ -60,6 +67,12 @@ export default function RegistrationForm() {
     const updatedForm = { ...form, [field]: value };
     setForm(updatedForm);
     validateField(field, updatedForm);
+  };
+
+  const handleConsentChange = (checked: boolean) => {
+    const updatedForm = { ...form, consent: checked };
+    setForm(updatedForm);
+    validateField("consent", updatedForm);
   };
 
   const handleCategoryChange = (value: string) => {
@@ -457,6 +470,56 @@ export default function RegistrationForm() {
             </Grid>
 
             <Grid size={{ xs: 12, sm: 12, md: 8 }}>
+              <FormControlLabel
+                control={
+                  <Checkbox
+                    size="small"
+                    checked={form.consent}
+                    onChange={(e) => handleConsentChange(e.target.checked)}
+                    sx={{
+                      color: errors.consent ? "#d32f2f" : "var(--primary)",
+                      "&.Mui-checked": { color: "var(--primary)" },
+                    }}
+                  />
+                }
+                label={
+                  <Typography variant="body2" color="text.secondary">
+                    I agree to the{" "}
+                    <Link
+                      href="/terms-and-conditions"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      style={legalLinkStyle}
+                    >
+                      Terms & Conditions
+                    </Link>{" "}
+                    and{" "}
+                    <Link
+                      href="/privacy-policy"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      style={legalLinkStyle}
+                    >
+                      Privacy Policy
+                    </Link>
+                    . If the student is under 18, I am their parent or
+                    guardian, or I have consent from a parent or guardian.
+                  </Typography>
+                }
+                sx={{
+                  alignItems: "flex-start",
+                  mx: 0,
+                  "& .MuiCheckbox-root": { pt: 0.5 },
+                }}
+              />
+              {errors.consent && (
+                <FormHelperText error sx={{ ml: 1.5 }}>
+                  {errors.consent}
+                </FormHelperText>
+              )}
+            </Grid>
+
+            <Grid size={{ xs: 12, sm: 12, md: 8 }}>
               <Turnstile
                 ref={turnstileRef}
                 siteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY as string}
@@ -487,15 +550,6 @@ export default function RegistrationForm() {
               >
                 {submitting ? "Submitting..." : "Submit Registration"}
               </Button>
-
-              <Typography
-                variant="caption"
-                color="text.secondary"
-                sx={{ display: "block", textAlign: "center", mt: 2 }}
-              >
-                By submitting this form, you agree to our Terms & Conditions and
-                Privacy Policy.
-              </Typography>
             </Grid>
           </Grid>
         </Box>

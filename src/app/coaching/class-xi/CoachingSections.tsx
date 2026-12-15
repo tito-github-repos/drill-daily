@@ -16,6 +16,7 @@ import RocketLaunchOutlinedIcon from "@mui/icons-material/RocketLaunchOutlined";
 import GroupsOutlinedIcon from "@mui/icons-material/GroupsOutlined";
 import CheckCircleRoundedIcon from "@mui/icons-material/CheckCircleRounded";
 import type { ClassCoachingData, Tone, RowKind } from "../coachingData";
+import { DD_TEST_URL } from "@/lib/links";
 
 type IconComponent = React.ComponentType<SvgIconProps>;
 type Props = { data: ClassCoachingData };
@@ -398,7 +399,7 @@ const SIDE_POINTS = [
   "Only 20 students",
   "First come, first served",
   "Admission closes 31 March 2027",
-  "Affordable, scholarship-inclusive fees for all three subjects",
+  "Affordable, scholarship-inclusive fees for all four subjects",
 ];
 
 export function AdmissionSection({ data }: Props): React.JSX.Element {
@@ -477,7 +478,7 @@ export function AdmissionSection({ data }: Props): React.JSX.Element {
                     {s.link && (
                       <Box
                         component="a"
-                        href="https://www.2212.co.in/#banner-worksheet-paid"
+                        href={DD_TEST_URL}
                         target="_blank"
                         rel="noopener noreferrer"
                         sx={{

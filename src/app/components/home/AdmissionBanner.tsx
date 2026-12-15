@@ -2,6 +2,7 @@
 import React from "react";
 import Link from "next/link";
 import { Box, Button, Typography } from "@mui/material";
+import { DD_TEST_URL } from "@/lib/links";
 
 const FACTS = [
   "Class X · Maths & Science",
@@ -42,7 +43,7 @@ export default function AdmissionBanner(): React.JSX.Element {
               mb: 0.75,
             }}
           >
-            ADMISSIONS OPEN · CLASS XI
+            ADMISSIONS OPEN · CLASS X &amp; XI
           </Typography>
           <Typography
             sx={{

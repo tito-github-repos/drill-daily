@@ -64,6 +64,18 @@ export default function Header() {
     };
   }, [menuOpen, isMobile]);
 
+  
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setMenuOpen(false);
+        setCoachingOpen(false);
+      }
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, []);
+
   const styles: Record<string, CSSProperties> = {
     header: {
       position: "fixed",
@@ -142,7 +154,10 @@ export default function Header() {
           background: "#fff",
           boxShadow: "-16px 0 40px rgba(0,0,0,.10)",
           transform: menuOpen ? "translateX(0)" : "translateX(100%)",
-          transition: "transform .4s cubic-bezier(.16,1,.3,1)",
+          visibility: menuOpen ? "visible" : "hidden",
+          transition: menuOpen
+            ? "transform .4s cubic-bezier(.16,1,.3,1), visibility 0s"
+            : "transform .4s cubic-bezier(.16,1,.3,1), visibility 0s linear .4s",
           zIndex: 999,
         }
       : {
@@ -262,6 +277,7 @@ export default function Header() {
 
     return (
       <Link
+        key={link.href}
         href={link.href}
         style={getLinkStyle(isActive, isHovered)}
         onMouseEnter={() => setHoveredLink(link.href)}
@@ -412,7 +428,7 @@ export default function Header() {
             </span>
           </Link>
 
-          <nav style={styles.nav}>
+          <nav id="site-nav" aria-label="Main" style={styles.nav}>
             <button
               style={styles.closeBtn}
               onClick={closeAll}
@@ -421,17 +437,13 @@ export default function Header() {
               <X size={16} />
             </button>
 
-            {NAV_LINKS_BEFORE.map((link) => (
-              <NavLinkItem key={link.href} link={link} />
-            ))}
+            {NAV_LINKS_BEFORE.map((link) => NavLinkItem({ link }))}
 
-            <CoachingMenu />
+            {CoachingMenu()}
 
-            {NAV_LINKS_AFTER.map((link) => (
-              <NavLinkItem key={link.href} link={link} />
-            ))}
-
+            {NAV_LINKS_AFTER.map((link) => NavLinkItem({ link }))}
             <div style={styles.ctaWrap}>
+              
               <Link
                 href="/#register-form"
                 style={styles.cta}
@@ -461,6 +473,8 @@ export default function Header() {
             style={styles.menuToggle}
             onClick={() => (menuOpen ? closeAll() : setMenuOpen(true))}
             aria-label="Toggle Menu"
+            aria-expanded={menuOpen}
+            aria-controls="site-nav"
           >
             {menuOpen ? <X size={18} /> : <Menu size={18} />}
           </button>

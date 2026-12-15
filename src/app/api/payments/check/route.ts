@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { COURSE_PLANS, isEmail } from "@/lib/razorpay";
-import { COURSE_CATEGORY, getBookableDates, subjectsFor } from "@/lib/consulting";
+import { COURSE_CATEGORY, getBookableDates, subjectsFor, maskPhone } from "@/lib/consulting";
 
 export async function POST(req: Request) {
   try {
@@ -72,7 +72,7 @@ export async function POST(req: Request) {
       student: {
         firstName: student.firstName,
         lastName: student.lastName,
-        phone: student.phone,
+         phone: maskPhone(student.phone),
         subjects,
       },
       bookableDates,

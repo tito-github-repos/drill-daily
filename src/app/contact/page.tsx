@@ -3,6 +3,8 @@
 import { Box, Typography, Container } from "@mui/material";
 import { motion } from "framer-motion";
 import Image from "next/image";
+import Link from "next/link";
+import { CONTACT } from "@/lib/contact";
 import {
   MessageCircle,
   Users,
@@ -17,6 +19,10 @@ import {
   CheckCircle2,
   Navigation,
 } from "lucide-react";
+
+const PHONE_DISPLAY = CONTACT.phone;
+const PHONE_LINK = CONTACT.phoneHref;
+const CONTACT_EMAIL = CONTACT.email;
 
 export default function ContactPage() {
   return (
@@ -295,18 +301,20 @@ function HeroSection() {
    CONTACT INFO + MESSAGE SECTION
 ======================================================== */
 function ContactInfoSection() {
-  const contactRows = [
+    const contactRows = [
     {
       icon: Phone,
       title: "Contact",
-      detail: "+91 9499953257",
+      detail: PHONE_DISPLAY,
+      href: PHONE_LINK,
       iconBg: "var(--primary-light)",
       iconColor: "var(--primary)",
     },
     {
       icon: Mail,
       title: "Email",
-      detail: "drilldailyusers@gmail.com",
+      detail: CONTACT_EMAIL,
+      href: `mailto:${CONTACT_EMAIL}`,
       iconBg: "var(--secondary-light)",
       iconColor: "var(--secondary)",
     },
@@ -314,6 +322,7 @@ function ContactInfoSection() {
       icon: MapPin,
       title: "Chennai Office",
       detail: "B4, Lumiers Enclave, #5/1092, Giri Nagar Main Road, Ramapuram, Chennai 600089",
+      href: undefined,
       iconBg: "var(--primary-light)",
       iconColor: "var(--primary)",
     },
@@ -321,6 +330,7 @@ function ContactInfoSection() {
       icon: Clock,
       title: "Timing",
       detail: "Mon – Fri | 9 AM – 6 PM",
+      href: undefined,
       iconBg: "var(--secondary-light)",
       iconColor: "var(--secondary)",
     },
@@ -354,7 +364,16 @@ function ContactInfoSection() {
             sx={cardSx}
           >
             <Typography sx={{ fontSize: "26px", fontWeight: 800, color: "var(--black)", mb: 1.25 }}>
-              Register
+              <Link
+                href="/#register-form"
+                style={{
+                  color: "inherit",
+                  textDecoration: "none",
+                  font: "inherit",
+                }}
+              >
+                Register
+              </Link>
             </Typography>
             <Box sx={{ width: 36, height: 3, background: "var(--primary)", borderRadius: "999px", mb: 2 }} />
             <Typography sx={{ fontSize: "14.5px", color: "var(--black)", opacity: 0.6, lineHeight: 1.6, mb: 3.25 }}>
@@ -416,9 +435,20 @@ function ContactInfoSection() {
                       <Typography sx={{ fontSize: "14.5px", fontWeight: 700, color: "var(--black)", mb: 0.3 }}>
                         {row.title}
                       </Typography>
-                      <Typography sx={{ fontSize: "13px", color: "var(--black)", opacity: 0.6, lineHeight: 1.5 }}>
-                        {row.detail}
-                      </Typography>
+                        {row.href ? (
+                          <a
+                            href={row.href}
+                            style={{
+                              color: "inherit",
+                              textDecoration: "none",
+                              font: "inherit",
+                            }}
+                          >
+                            {row.detail}
+                          </a>
+                        ) : (
+                          row.detail
+                        )}
                     </Box>
                     <ChevronRight
                       size={18}
@@ -496,9 +526,16 @@ function ContactInfoSection() {
                 <Typography sx={{ fontSize: "14.5px", fontWeight: 700, color: "var(--black)", mb: 0.3 }}>
                   Email Us
                 </Typography>
-                <Typography sx={{ fontSize: "13.5px", fontWeight: 600, color: "var(--black)", mb: 0.3 }}>
-                  drilldailyusers@gmail.com
-                </Typography>
+                  <a
+                    href={`mailto:${CONTACT_EMAIL}`}
+                    style={{
+                      color: "inherit",
+                      textDecoration: "none",
+                      font: "inherit",
+                    }}
+                  >
+                    {CONTACT_EMAIL}
+                  </a>
                 <Typography sx={{ fontSize: "12.5px", color: "var(--black)", opacity: 0.6 }}>
                   We'll get back to you as soon as possible.
                 </Typography>
@@ -641,7 +678,7 @@ function TrustStrip() {
     {
       icon: Users,
       title: "Trusted by Learners",
-      desc: "Join thousands who trust Drill Daily.",
+            desc: "Join the learners who trust Drill Daily.",
       bg: "var(--secondary-light)",
       color: "var(--secondary)",
     },
