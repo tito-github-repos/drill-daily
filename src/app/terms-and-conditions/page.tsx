@@ -33,7 +33,7 @@ const sections: LegalSection[] = [
       <>
         <p>
           These Terms & Conditions (“Terms”) govern your access to and use of
-          the Do Daily website (dodaily.com) and our consultations,
+          the Do Daily website (dodaily.co.in) and our consultations,
           classes and related services (together, the “Services”). The Services
           are operated by {operator}, Chennai, India.
         </p>
