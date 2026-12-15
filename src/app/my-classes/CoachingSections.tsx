@@ -167,7 +167,7 @@ export function CoachingTimetable(): React.JSX.Element {
             color: "#0f172a",
           }}
         >
-          Drill Daily Coaching Classes
+          Do Daily Coaching Classes
         </Typography>
         <Box
           sx={{
@@ -489,7 +489,7 @@ export function AdmissionSection(): React.JSX.Element {
       <Box sx={outerCardSx}>
         <SectionHeader
           icon={GroupsOutlinedIcon}
-          title="Admission to Drill Daily Coaching Classes"
+          title="Admission to Do Daily Coaching Classes"
           subtitle="Covers NEET, IIT JEE, IAT, NEST and CBSE Board Exams."
         />
 

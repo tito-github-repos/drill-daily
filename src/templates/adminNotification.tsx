@@ -63,7 +63,7 @@ export default function AdminNotification({
         color: "#111827",
       }}
     >
-      <h2 style={{ margin: "0 0 8px" }}>New Drill Daily Registration</h2>
+      <h2 style={{ margin: "0 0 8px" }}>New Do Daily Registration</h2>
       <p style={{ margin: "0 0 16px", color: "#4b5563" }}>
         A new student has registered. Details are below.
       </p>

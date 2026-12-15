@@ -10,20 +10,20 @@ import { CONTACT } from "@/lib/contact";
 export const metadata: Metadata = {
   title: "Terms & Conditions",
   description:
-    "The terms for registering with Drill Daily, booking consultations and joining coaching classes, including fees, payments and our refund policy.",
+    "The terms for registering with Do Daily, booking consultations and joining coaching classes, including fees, payments and our refund policy.",
   alternates: { canonical: "/terms-and-conditions" },
   openGraph: {
-    title: "Terms & Conditions | Drill Daily",
+    title: "Terms & Conditions | Do Daily",
     description:
-      "Terms for registering, booking consultations and joining Drill Daily classes, including fees and refunds.",
+      "Terms for registering, booking consultations and joining Do Daily classes, including fees and refunds.",
     url: "/terms-and-conditions",
     type: "website",
   },
 };
 
 const operator = CONTACT.legalEntity
-  ? `${CONTACT.legalEntity} (“Drill Daily”, “we”, “us” or “our”)`
-  : "Drill Daily (“we”, “us”, “our”)";
+  ? `${CONTACT.legalEntity} (“Do Daily”, “we”, “us” or “our”)`
+  : "Do Daily (“we”, “us”, “our”)";
 
 const sections: LegalSection[] = [
   {
@@ -33,7 +33,7 @@ const sections: LegalSection[] = [
       <>
         <p>
           These Terms & Conditions (“Terms”) govern your access to and use of
-          the Drill Daily website (drilldaily.com) and our consultations,
+          the Do Daily website (dodaily.com) and our consultations,
           classes and related services (together, the “Services”). The Services
           are operated by {operator}, Chennai, India.
         </p>
@@ -201,7 +201,7 @@ const sections: LegalSection[] = [
     heading: "Refund policy",
     content: (
       <>
-        <Callout>All payments to Drill Daily are final and non-refundable.</Callout>
+        <Callout>All payments to Do Daily are final and non-refundable.</Callout>
         <p>
           This applies to consultation fees and to coaching and class fees,
           including when you miss a session, change your mind or stop attending.
@@ -236,7 +236,7 @@ const sections: LegalSection[] = [
       <>
         <p>
           All content on the Services, including class materials, recordings,
-          questions, designs, logos, text and graphics, belongs to Drill Daily
+          questions, designs, logos, text and graphics, belongs to Do Daily
           or its teachers and licensors and is protected by copyright and other
           laws.
         </p>
@@ -440,7 +440,7 @@ export default function TermsAndConditionsPage() {
     <LegalPage
       title="Terms & Conditions"
       updated="11 December 2026"
-      intro="Please read these Terms & Conditions carefully before you register, book a consultation or join a class with Drill Daily. They explain how our services work, what you can expect from us and what we expect from you. If a student under 18 uses Drill Daily, we ask that a parent or guardian reads these Terms together with the student."
+      intro="Please read these Terms & Conditions carefully before you register, book a consultation or join a class with Do Daily. They explain how our services work, what you can expect from us and what we expect from you. If a student under 18 uses Do Daily, we ask that a parent or guardian reads these Terms together with the student."
       sections={sections}
     />
   );

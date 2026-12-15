@@ -13,7 +13,7 @@ interface SocialLink {
 
 const SOCIAL_LINKS: SocialLink[] = [
   { icon: FaLinkedin, href: "https://www.linkedin.com/company/90765852/", label: "LinkedIn" },
-  { icon: FaInstagram, href: "https://www.instagram.com/drilldailyusers/", label: "Instagram" },
+  { icon: FaInstagram, href: "https://www.instagram.com/dodailyusers/", label: "Instagram" },
   { icon: FaFacebook, href: "https://www.facebook.com/profile.php?id=61585823977100", label: "Facebook" },
 ];
 

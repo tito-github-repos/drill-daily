@@ -26,7 +26,7 @@ export async function sendStudentConfirmation(data: RegistrationEmailData) {
   await resend.emails.send({
     from: process.env.FROM_EMAIL!,
     to: data.email,
-    subject: "Drill Daily Registration Confirmation",
+    subject: "Do Daily Registration Confirmation",
     react: (
       <StudentConfirmation
         firstName={data.firstName}
@@ -44,7 +44,7 @@ export async function sendAdminNotification(data: RegistrationEmailData) {
   await resend.emails.send({
     from: process.env.FROM_EMAIL!,
     to: process.env.ADMIN_EMAIL!,
-    subject: "New Drill Daily Registration",
+    subject: "New Do Daily Registration",
     react: (
       <AdminNotification
         firstName={data.firstName}

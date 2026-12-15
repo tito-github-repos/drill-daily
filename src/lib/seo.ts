@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-export const SITE_URL = "https://www.drilldaily.com";
+export const SITE_URL = "https://www.dodaily.com";
 const OG_IMAGE = "/img/dd-logo.png";
 
 export function pageMetadata({
@@ -12,14 +12,14 @@ export function pageMetadata({
   description: string;
   path: string;
 }): Metadata {
-  const fullTitle = `${title} | Drill Daily`;
+  const fullTitle = `${title} | Do Daily`;
   return {
     title,
     description,
     alternates: { canonical: path },
     openGraph: {
       type: "website",
-      siteName: "Drill Daily",
+      siteName: "Do Daily",
       locale: "en_IN",
       url: path,
       title: fullTitle,

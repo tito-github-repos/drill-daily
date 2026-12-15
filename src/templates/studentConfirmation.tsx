@@ -31,7 +31,7 @@ export default function StudentConfirmation({
   return (
     <Html>
       <Head />
-      <Preview>Your Drill Daily Registration is Confirmed 🎉</Preview>
+      <Preview>Your Do Daily Registration is Confirmed 🎉</Preview>
 
       <Body
         style={{
@@ -65,7 +65,7 @@ export default function StudentConfirmation({
           </Text>
 
           <Text>
-            Thank you for registering with Drill Daily. We are excited to
+            Thank you for registering with Do Daily. We are excited to
             have you join us!
           </Text>
 
@@ -125,7 +125,7 @@ export default function StudentConfirmation({
                 color: "#0f172a",
               }}
             >
-              Drill Daily Team
+              Do Daily Team
             </Text>
           </Section>
         </Container>

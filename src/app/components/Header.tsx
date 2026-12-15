@@ -417,14 +417,14 @@ export default function Header() {
           <Link href="/" style={styles.logo}>
             <Image
               src="/img/dd-logo.png"
-              alt="Do Daily"
+              alt=" Daily"
               width={isMobile ? 32 : 36}
               height={isMobile ? 32 : 36}
               style={styles.logoImg}
               priority
             />
             <span style={styles.logoText}>
-              DRILL <span style={styles.logoAccent}>DAILY</span>
+              DO <span style={styles.logoAccent}>DAILY</span>
             </span>
           </Link>
 

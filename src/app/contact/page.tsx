@@ -577,7 +577,7 @@ function MapSection() {
               src="https://www.google.com/maps?q=B4,+Lumiers+Enclave,+Giri+Nagar+Main+Road,+Ramapuram,+Chennai+600089&output=embed"
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
-              title="Drill Daily Location"
+              title="Do Daily Location"
               sx={{ border: 0, width: "100%", height: "100%", minHeight: 340, display: "block" }}
             />
           </Box>
@@ -678,7 +678,7 @@ function TrustStrip() {
     {
       icon: Users,
       title: "Trusted by Learners",
-            desc: "Join the learners who trust Drill Daily.",
+            desc: "Join the learners who trust Do Daily.",
       bg: "var(--secondary-light)",
       color: "var(--secondary)",
     },
