@@ -18,6 +18,7 @@ import StarOutlineRoundedIcon from "@mui/icons-material/StarOutlineRounded";
 import HeadsetMicOutlinedIcon from "@mui/icons-material/HeadsetMicOutlined";
 import ShowChartOutlinedIcon from "@mui/icons-material/ShowChartOutlined";
 import styles from "./myclasses.module.css";
+import Link from "next/link";
 
 /* =========================================================
    Types
@@ -210,7 +211,7 @@ export default function MyClassesPage(): React.JSX.Element {
             MY CLASSES
           </Typography>
 
-          <Typography variant="h2" className={styles.heading}>
+          <Typography variant="h2" component="h1" className={styles.heading}>
             Track Your Learning.
             <br />
             <span className={styles.highlight}>Achieve Your Goals.</span>
@@ -555,7 +556,10 @@ export default function MyClassesPage(): React.JSX.Element {
                       Need Help?
                     </Typography>
                     <Typography className={styles.joinListText}>
-                      Our team is here to help you!
+                      <Link href="/contact" style={{ color: "var(--primary)", fontWeight: 600 }}>
+                        Contact our team
+                      </Link>{" "}
+                      and we&apos;ll help you!
                     </Typography>
                   </Box>
                 </Box>

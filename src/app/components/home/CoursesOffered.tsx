@@ -393,7 +393,7 @@ export default function CoursesOffered() {
     if (!data.registered) return setStep("notRegistered");
     setPrefill(data);
     setContactEmail(email.trim().toLowerCase());
-    setContactPhone(String(data.student.phone ?? "").replace(/\D/g, "").slice(-10));
+        setContactPhone("");
     setSubjects(data.student.subjects);
     setDate(data.myHold?.date ?? ""); // resume the student's own unpaid hold
     setStep("details");
@@ -818,7 +818,7 @@ export default function CoursesOffered() {
                       }
                     >
                       You have an unpaid booking for {formatSlotDate(prefill.myHold.date)}.
-                      It&apos;s held for you for a few minutes. Pay to confirm it.
+                      It&apos;s held for you for up to 24 hours. Pay to confirm it.
                     </Alert>
                   </Box>
                 )}
@@ -897,7 +897,13 @@ export default function CoursesOffered() {
                           inputLabel: { shrink: true },
                         }}
                         error={!contactPhoneValid}
-                        helperText={!contactPhoneValid ? "Enter a valid 10-digit number" : undefined}
+                        helperText={
+                          !contactPhoneValid
+                            ? "Enter a valid 10-digit number"
+                            : contactPhone === ""
+                              ? `Leave blank to use your registered number (${prefill.student.phone})`
+                              : undefined
+                        }
                       />
 
                       <FormControl disabled={step === "paying"}>
@@ -1019,7 +1025,25 @@ export default function CoursesOffered() {
                         `Pay ${feeText} & book`
                       )}
                     </Button>
-
+                                          <Typography
+                      variant="caption"
+                      sx={{ display: "block", textAlign: "center", mt: 1, opacity: 0.75 }}
+                    >
+                      By paying you agree to our{" "}
+                      <a href="/terms-and-conditions" target="_blank" rel="noopener noreferrer" style={{ color: "inherit", textDecoration: "underline" }}>
+                        Terms & Conditions
+                      </a>{" "}
+                      (including the{" "}
+                      <a href="/terms-and-conditions#no-refund" target="_blank" rel="noopener noreferrer" style={{ color: "inherit", textDecoration: "underline" }}>
+                        refund policy
+                      </a>
+                      ) and{" "}
+                      <a href="/privacy-policy" target="_blank" rel="noopener noreferrer" style={{ color: "inherit", textDecoration: "underline" }}>
+                        Privacy Policy
+                      </a>
+                      .
+                    </Typography>
+                    
                     <Stack direction="row" spacing={0.75} sx={{ alignItems: "center", justifyContent: "center", mt: 1, opacity: 0.6 }}>
                       <LockOutlinedIcon sx={{ fontSize: 13 }} />
                       <Typography variant="caption">Secure payment via Razorpay</Typography>

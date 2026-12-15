@@ -19,6 +19,8 @@ export const courseOptions: Record<string, string[]> = {
   "higher-education": [
     "NEET",
     "IIT-JEE",
+    "IAT",
+    "NEST",
     "NID",
     "NIFT",
     "UCEED",
@@ -35,7 +37,6 @@ export const courseOptions: Record<string, string[]> = {
     "LSE Mathematics",
     "GRE",
     "GMAT",
-    "LSAT",
     "IELTS",
     "TOEFL",
   ],
@@ -52,6 +53,7 @@ export type FormState = {
   classMode: string;
   preferredTime: string;
   goals: string;
+  consent: boolean; // must be true — Terms & Conditions + Privacy Policy
   website: string; // honeypot field — must stay empty; not shown to real users
 };
 
@@ -66,8 +68,12 @@ export const initialState: FormState = {
   classMode: "",
   preferredTime: "",
   goals: "",
+  consent: false,
   website: "",
 };
+
+export const CONSENT_ERROR =
+  "Please accept the Terms & Conditions and Privacy Policy to continue";
 
 // Strips ALL HTML/script content, leaving plain text only. Used on every
 // free-text field before it's stored or ever rendered anywhere (DB, admin
@@ -94,7 +100,7 @@ export const registrationSchema = yup.object({
       typeof value === "string" ? sanitizeText(value) : value,
     )
     .required("First name is required")
-    .min(3, "First name must be at least 3 characters")
+    .min(2, "First name must be at least 2 characters")
     .max(50, "First name must be under 50 characters"),
   lastName: yup
     .string()
@@ -103,7 +109,7 @@ export const registrationSchema = yup.object({
       typeof value === "string" ? sanitizeText(value) : value,
     )
     .required("Last name is required")
-    .min(1, "Last name must be at least 1 characters")
+    .min(1, "Last name must be at least 1 character")
     .max(50, "Last name must be under 50 characters"),
   email: yup
     .string()
@@ -163,6 +169,12 @@ export const registrationSchema = yup.object({
     )
     .max(1000, "Please keep your goals under 1000 characters")
     .optional(),
+  // Consent is enforced here, so /api/register rejects a request without it
+  // even if someone bypasses the checkbox in the browser.
+  consent: yup
+    .boolean()
+    .required(CONSENT_ERROR)
+    .oneOf([true], CONSENT_ERROR),
 });
 
 export type FormErrors = Partial<Record<keyof FormState, string>>;

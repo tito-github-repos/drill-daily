@@ -62,7 +62,7 @@ export default function WhyDrillDailyExists() {
                 }}
               />
               <Typography variant="h5" sx={{ fontWeight: 700 }}>
-                Why Drill Daily Exists ?
+                Why Drill Daily Exists?
               </Typography>
             </Box>
 

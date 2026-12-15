@@ -32,6 +32,7 @@ export interface ClassCoachingData {
   policyRules: string[];
   admissionSubtitle: string;
   examChips: string[];
+  feeNote: string;
 }
 
 export const CLASS_XI: ClassCoachingData = {
@@ -73,6 +74,7 @@ export const CLASS_XI: ClassCoachingData = {
   admissionSubtitle:
     "Class XI · Covers NEET, IIT JEE, IAT, NEST and CBSE Board Exams.",
   examChips: ["NEET", "IIT JEE", "IAT", "NEST", "CBSE Board Exams"],
+  feeNote: "Affordable, scholarship-inclusive fees for three subjects (PCB for NEET, PCM for JEE)",
 };
 
 export const CLASS_X: ClassCoachingData = {
@@ -115,6 +117,7 @@ export const CLASS_X: ClassCoachingData = {
   ],
   admissionSubtitle: "Class X · Maths and Science coaching.",
   examChips: [],
+  feeNote: "Affordable, scholarship-inclusive fees for three subjects",
 };
 
 export const ALL_CLASSES: ClassCoachingData[] = [CLASS_X, CLASS_XI];

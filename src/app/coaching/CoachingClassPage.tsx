@@ -42,7 +42,7 @@ export default function CoachingClassPage({
               mb: 2.5,
             }}
           >
-            Drill Daily Coaching Classes
+            Drill Daily Coaching Classes{" "}
             <Box component="span" sx={{ display: "block", color: "#16a34a" }}>
               for {data.label}
             </Box>
