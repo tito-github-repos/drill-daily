@@ -61,7 +61,7 @@ const courses = [
       { label: "Defence and Uniform Services", tags: ["NDA", "AFCAT", "CDSE", "CAPF"] },
       { label: "Banking, Insurance & Railways", tags: ["RBI", "SBI", "IBPS","Insurance","RRB"] },
     ],
-    fee: "₹ 1,999",
+    fee: "₹ 999",
   },
   {
     key: "higher",
@@ -82,7 +82,7 @@ const courses = [
       { label: "Design & Architecture", tags: ["NID", "NIFT", "UCEED", "NATA"] },
       { label: "Law, Management & Others", tags: ["CLAT", "IPMAT","UG - IIMB", "CUET"] },
     ],
-    fee: "₹ 1,999",
+    fee: "₹ 999",
   },
   {
     key: "abroad",
@@ -103,7 +103,7 @@ const courses = [
       { label: "Postgraduate", tags: ["GRE", "GMAT", ] },
       { label: "English proficiency", tags: ["IELTS", "TOEFL"] },
     ],
-    fee: "₹ 1,999",
+    fee: "₹ 999",
   },
 ];
 
